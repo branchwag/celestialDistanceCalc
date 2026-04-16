@@ -379,14 +379,19 @@ impl eframe::App for CelestialApp {
                                     );
                                     ui.add_space(6.0);
                                     let m = star.apparent_magnitude;
-                                    let M = star.absolute_magnitude;
-                                    let d_pc = 10.0_f64.powf((m - M + 5.0) / 5.0);
+                                    let abs_mag = star.absolute_magnitude;
+                                    let d_pc = 10.0_f64.powf((m - abs_mag + 5.0) / 5.0);
                                     ui.label(
-                                        egui::RichText::new(format!("m = {:.2}, M = {:.2}", m, M))
-                                            .size(14.0)
-                                            .color(egui::Color32::from_rgba_premultiplied(
+                                        egui::RichText::new(format!(
+                                            "m = {:.2}, M = {:.2}",
+                                            m, abs_mag
+                                        ))
+                                        .size(14.0)
+                                        .color(
+                                            egui::Color32::from_rgba_premultiplied(
                                                 180, 200, 230, 255,
-                                            )),
+                                            ),
+                                        ),
                                     );
                                     ui.label(
                                         egui::RichText::new(format!("d = {:.2} parsecs", d_pc))

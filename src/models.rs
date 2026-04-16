@@ -47,6 +47,7 @@ impl Star {
         distance_parsecs * PARSEC_TO_LIGHT_YEARS
     }
 
+    #[allow(dead_code)]
     pub fn calc_distance(&self) -> f64 {
         if self.parallax > 0.0 {
             self.calc_parallax_distance()
@@ -129,6 +130,7 @@ impl Galaxy {
         distance_megaparsecs * PARSEC_TO_LIGHT_YEARS
     }
 
+    #[allow(dead_code)]
     pub fn calc_distance(&self) -> f64 {
         self.calc_redshift_distance()
     }
@@ -164,6 +166,7 @@ impl CelestialObject {
         }
     }
 
+    #[allow(dead_code)]
     pub fn calc_distance(&self) -> f64 {
         match self {
             CelestialObject::Star(s) => s.calc_distance(),
@@ -212,6 +215,7 @@ impl CelestialObject {
         }
     }
 
+    #[allow(dead_code)]
     pub fn is_star(&self) -> bool {
         matches!(self, CelestialObject::Star(_))
     }
@@ -233,6 +237,7 @@ impl CelestialObject {
 
 pub struct SkyMap {
     pub objects: Vec<CelestialObject>,
+    #[allow(dead_code)]
     pub selected: Option<usize>,
 }
 
