@@ -1,6 +1,23 @@
-old/
-com/celestialdistance/old
-todo.txt
-runproject.txt
+# Rust build output
+/target/
+**/target/
+Cargo.lock
+
+# Java files
 **/*.class
 *.class
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Other
+old/
+todo.txt
+runproject.txt
