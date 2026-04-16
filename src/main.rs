@@ -9,6 +9,7 @@ struct CelestialApp {
     calc_method: String,
     background_stars: Vec<(f32, f32, f32)>,
     show_hint: bool,
+    last_screen_size: (f32, f32),
 }
 
 impl CelestialApp {
@@ -22,6 +23,7 @@ impl CelestialApp {
             calc_method: String::new(),
             background_stars: Vec::new(),
             show_hint: true,
+            last_screen_size: (0.0, 0.0),
         };
         app.generate_background_stars(1200.0, 700.0);
         app
@@ -36,10 +38,10 @@ impl CelestialApp {
 
         let mut rng = SimpleRng::new(seed);
         self.background_stars.clear();
-        for _ in 0..400 {
+        for _ in 0..800 {
             let x = rng.next_f32() * width;
             let y = rng.next_f32() * height;
-            let size = rng.next_f32() * 2.0 + 1.0;
+            let size = rng.next_f32() * 1.5 + 0.5;
             self.background_stars.push((x, y, size));
         }
     }
@@ -54,10 +56,10 @@ impl CelestialApp {
         );
 
         for (x, y, size) in &self.background_stars {
-            let brightness = 0.3 + rng_next_f32(*x as u64) * 0.7;
+            let brightness = 0.05 + rng_next_f32(*x as u64) * 0.2;
             let gray = (255.0 * brightness) as u8;
             painter.circle_filled(
-                egui::pos2(*x, *y),
+                egui::pos2(rect.left() + *x, rect.top() + *y),
                 *size / 2.0,
                 egui::Color32::from_rgb(gray, gray, (gray as f32 * 0.9) as u8),
             );
@@ -160,8 +162,13 @@ impl eframe::App for CelestialApp {
 
         let screen_rect = ctx.screen_rect();
 
-        if self.background_stars.is_empty() || self.background_stars.len() < 400 {
+        if (self.background_stars.is_empty()
+            || (screen_rect.width(), screen_rect.height()) != self.last_screen_size)
+            && screen_rect.width() > 0.0
+            && screen_rect.height() > 0.0
+        {
             self.generate_background_stars(screen_rect.width(), screen_rect.height());
+            self.last_screen_size = (screen_rect.width(), screen_rect.height());
         }
 
         egui::CentralPanel::default()
