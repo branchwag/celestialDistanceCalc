@@ -102,7 +102,7 @@ impl CelestialApp {
             painter.text(
                 egui::pos2(rect.left() + 4.0, y + 4.0),
                 egui::Align2::LEFT_TOP,
-                format!("{}°", dec),
+                format!("{} deg", dec),
                 egui::FontId::proportional(11.0),
                 text_color,
             );
@@ -205,8 +205,8 @@ impl eframe::App for CelestialApp {
 
                 if let Some(idx) = self.selected_index {
                     let obj = &self.skymap.objects[idx];
-                    let box_width = 320.0;
-                    let box_height = 380.0;
+                    let box_width = 400.0;
+                    let box_height = 480.0;
                     let margin = 20.0;
 
                     let box_x = screen_rect.right() - box_width - margin;
@@ -269,14 +269,14 @@ impl eframe::App for CelestialApp {
                         let text_area = box_rect.shrink(15.0);
                         ui.allocate_ui_at_rect(text_area, |ui| {
                             ui.label(
-                                egui::RichText::new(obj.name()).heading().color(
+                                egui::RichText::new(obj.name()).size(20.0).color(
                                     egui::Color32::from_rgba_premultiplied(200, 220, 255, 255),
                                 ),
                             );
                             ui.add_space(8.0);
 
                             ui.label(
-                                egui::RichText::new("─────────────────────").color(
+                                egui::RichText::new("------------------------------------").color(
                                     egui::Color32::from_rgba_premultiplied(80, 120, 180, 150),
                                 ),
                             );
@@ -284,15 +284,15 @@ impl eframe::App for CelestialApp {
 
                             let info_string = obj.info();
                             let info_lines: Vec<&str> = info_string.lines().collect();
-                            for line in info_lines.iter().take(7) {
-                                ui.label(egui::RichText::new(*line).small().color(
-                                    egui::Color32::from_rgba_premultiplied(180, 190, 220, 255),
+                            for line in info_lines.iter().take(8) {
+                                ui.label(egui::RichText::new(*line).size(14.0).color(
+                                    egui::Color32::from_rgba_premultiplied(200, 210, 230, 255),
                                 ));
                             }
 
-                            ui.add_space(12.0);
+                            ui.add_space(16.0);
                             ui.label(
-                                egui::RichText::new("Calculation Method").small().color(
+                                egui::RichText::new("Calculation Method").size(16.0).color(
                                     egui::Color32::from_rgba_premultiplied(150, 170, 220, 255),
                                 ),
                             );
@@ -316,9 +316,9 @@ impl eframe::App for CelestialApp {
                                 }
                             }
 
-                            ui.add_space(12.0);
+                            ui.add_space(16.0);
                             ui.label(
-                                egui::RichText::new("─────────────────────").color(
+                                egui::RichText::new("------------------------------------").color(
                                     egui::Color32::from_rgba_premultiplied(80, 120, 180, 150),
                                 ),
                             );
@@ -326,26 +326,28 @@ impl eframe::App for CelestialApp {
 
                             if let Some(star) = obj.as_star() {
                                 if self.calc_method == "Parallax" && star.parallax > 0.0 {
-                                    ui.label(egui::RichText::new("d = 1 / p").monospace().color(
-                                        egui::Color32::from_rgba_premultiplied(150, 200, 255, 255),
-                                    ));
-                                    ui.add_space(4.0);
+                                    ui.label(
+                                        egui::RichText::new("Formula: d = 1 / p").size(14.0).color(
+                                            egui::Color32::from_rgba_premultiplied(
+                                                150, 200, 255, 255,
+                                            ),
+                                        ),
+                                    );
+                                    ui.add_space(6.0);
                                     let p = star.parallax;
                                     let d_pc = 1.0 / p;
                                     ui.label(
                                         egui::RichText::new(format!("d = 1 / {:.4}", p))
-                                            .monospace()
-                                            .small()
+                                            .size(14.0)
                                             .color(egui::Color32::from_rgba_premultiplied(
-                                                160, 180, 210, 255,
+                                                180, 200, 230, 255,
                                             )),
                                     );
                                     ui.label(
                                         egui::RichText::new(format!("d = {:.2} parsecs", d_pc))
-                                            .monospace()
-                                            .small()
+                                            .size(14.0)
                                             .color(egui::Color32::from_rgba_premultiplied(
-                                                160, 180, 210, 255,
+                                                180, 200, 230, 255,
                                             )),
                                     );
                                     ui.label(
@@ -353,8 +355,7 @@ impl eframe::App for CelestialApp {
                                             "= {:.2} light years",
                                             star.calc_parallax_distance()
                                         ))
-                                        .monospace()
-                                        .small()
+                                        .size(16.0)
                                         .color(
                                             egui::Color32::from_rgba_premultiplied(
                                                 200, 220, 255, 255,
@@ -363,30 +364,28 @@ impl eframe::App for CelestialApp {
                                     );
                                 } else {
                                     ui.label(
-                                        egui::RichText::new("d = 10^((m-M+5)/5)")
-                                            .monospace()
+                                        egui::RichText::new("Formula: d = 10^((m-M+5)/5)")
+                                            .size(14.0)
                                             .color(egui::Color32::from_rgba_premultiplied(
                                                 150, 200, 255, 255,
                                             )),
                                     );
-                                    ui.add_space(4.0);
+                                    ui.add_space(6.0);
                                     let m = star.apparent_magnitude;
                                     let M = star.absolute_magnitude;
                                     let d_pc = 10.0_f64.powf((m - M + 5.0) / 5.0);
                                     ui.label(
                                         egui::RichText::new(format!("m = {:.2}, M = {:.2}", m, M))
-                                            .monospace()
-                                            .small()
+                                            .size(14.0)
                                             .color(egui::Color32::from_rgba_premultiplied(
-                                                160, 180, 210, 255,
+                                                180, 200, 230, 255,
                                             )),
                                     );
                                     ui.label(
                                         egui::RichText::new(format!("d = {:.2} parsecs", d_pc))
-                                            .monospace()
-                                            .small()
+                                            .size(14.0)
                                             .color(egui::Color32::from_rgba_premultiplied(
-                                                160, 180, 210, 255,
+                                                180, 200, 230, 255,
                                             )),
                                     );
                                     ui.label(
@@ -394,8 +393,7 @@ impl eframe::App for CelestialApp {
                                             "= {:.2} light years",
                                             d_pc * 3.26
                                         ))
-                                        .monospace()
-                                        .small()
+                                        .size(16.0)
                                         .color(
                                             egui::Color32::from_rgba_premultiplied(
                                                 200, 220, 255, 255,
@@ -405,45 +403,43 @@ impl eframe::App for CelestialApp {
                                 }
                             } else if let Some(galaxy) = obj.as_galaxy() {
                                 ui.label(
-                                    egui::RichText::new("d = (c × z) / H₀").monospace().color(
-                                        egui::Color32::from_rgba_premultiplied(150, 200, 255, 255),
-                                    ),
+                                    egui::RichText::new("Formula: d = (c x z) / H0")
+                                        .size(14.0)
+                                        .color(egui::Color32::from_rgba_premultiplied(
+                                            150, 200, 255, 255,
+                                        )),
                                 );
-                                ui.add_space(4.0);
+                                ui.add_space(6.0);
                                 let z = galaxy.redshift;
                                 let v = 299792.458 * z;
                                 let d_mpc = v / 70.0;
                                 ui.label(
                                     egui::RichText::new(format!("z = {:.6}", z))
-                                        .monospace()
-                                        .small()
+                                        .size(14.0)
                                         .color(egui::Color32::from_rgba_premultiplied(
-                                            160, 180, 210, 255,
+                                            180, 200, 230, 255,
                                         )),
                                 );
                                 ui.label(
                                     egui::RichText::new(format!("v = {:.2} km/s", v))
-                                        .monospace()
-                                        .small()
+                                        .size(14.0)
                                         .color(egui::Color32::from_rgba_premultiplied(
-                                            160, 180, 210, 255,
+                                            180, 200, 230, 255,
                                         )),
                                 );
                                 ui.label(
                                     egui::RichText::new(format!("d = {:.2} Mpc", d_mpc))
-                                        .monospace()
-                                        .small()
+                                        .size(14.0)
                                         .color(egui::Color32::from_rgba_premultiplied(
-                                            160, 180, 210, 255,
+                                            180, 200, 230, 255,
                                         )),
                                 );
                                 ui.label(
                                     egui::RichText::new(format!(
-                                        "= {:.2} M ly",
+                                        "= {:.2} million light years",
                                         galaxy.calc_redshift_distance()
                                     ))
-                                    .monospace()
-                                    .small()
+                                    .size(16.0)
                                     .color(
                                         egui::Color32::from_rgba_premultiplied(200, 220, 255, 255),
                                     ),

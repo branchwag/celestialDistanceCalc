@@ -70,7 +70,7 @@ impl Star {
 
     pub fn info(&self) -> String {
         let mut info = format!(
-            "Star: {}\nSpectral Type: {}\nRight Ascension: {:.2}h\nDeclination: {:.2}°\nApparent Magnitude: {:.2}\nAbsolute Magnitude: {:.2}\n",
+            "Star: {}\nSpectral Type: {}\nRight Ascension: {:.2}h\nDeclination: {:.2} deg\nApparent Magnitude: {:.2}\nAbsolute Magnitude: {:.2}\n",
             self.name, self.spectral_type, self.right_ascension, self.declination,
             self.apparent_magnitude, self.absolute_magnitude
         );
@@ -143,7 +143,7 @@ impl Galaxy {
 
     pub fn info(&self) -> String {
         format!(
-            "Galaxy: {}\nType: {}\nRight Ascension: {:.2}h\nDeclination: {:.2}°\nApparent Magnitude: {:.2}\nRedshift (z): {:.4}\nDistance: {:.2} million light years",
+            "Galaxy: {}\nType: {}\nRight Ascension: {:.2}h\nDeclination: {:.2} deg\nApparent Magnitude: {:.2}\nRedshift (z): {:.4}\nDistance: {:.2} million light years",
             self.name, self.galaxy_type, self.right_ascension, self.declination,
             self.apparent_magnitude, self.redshift, self.calc_redshift_distance()
         )
