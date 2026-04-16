@@ -1,12 +1,26 @@
 # Celestial Distance Calculator
 
-A Java app to display a small patch of sky with notable celestial objects. For each celestial object selected, a panel with calculated distance and stats will display.
+An interactive sky map displaying notable celestial objects. Click on any star or galaxy to view detailed information and calculated distances.
 
-To run:
+## Features
 
+- Interactive night sky visualization
+- Distance calculations using three methods:
+  - **Parallax** - For nearby stars
+  - **Spectroscopic Parallax** - For stars without measurable parallax
+  - **Redshift** - For distant galaxies
+- Real-time calculation breakdowns
+
+## Running
+
+```bash
+cargo run
 ```
-javac CelestialDistanceCalculator.java
-java CelestialDistanceCalculator
+
+## Building
+
+```bash
+cargo build --release
 ```
 
-![Celestial Distance Calculator Screenshot](screenshot3.png)
+The executable will be in `target/release/celestial-distance-calc`.
